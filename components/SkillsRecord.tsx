@@ -34,6 +34,8 @@ const dict = {
     sessions: "جلسة",
     register: "سجّلي الآن",
     rights: "جميع الحقوق محفوظة",
+    credit: "تصميم وتطوير",
+    me: "فاطمة الإبراهيم",
     cols: [
       { h: "المنصة", i: ["الفعاليات والورش", "المسارات المعتمدة", "دليل المستخدم"] },
       { h: "الدعم", i: ["الأسئلة الشائعة", "تواصلي معنا", "الإبلاغ عن مشكلة"] },
@@ -61,6 +63,8 @@ const dict = {
     sessions: "sessions",
     register: "Register now",
     rights: "All rights reserved",
+    credit: "Designed & developed by",
+    me: "Fatima Alibrahim",
     cols: [
       { h: "Platform", i: ["Events & workshops", "Approved tracks", "User guide"] },
       { h: "Support", i: ["FAQ", "Contact us", "Report an issue"] },
@@ -219,6 +223,7 @@ function CountUp({
 export default function SkillsRecord({ skills }: { skills: Skill[] }) {
   const [lang, setLang] = useState<Lang>("ar");
   const [loading, setLoading] = useState(false);
+  const [booting, setBooting] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const [scrolling, setScrolling] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -231,6 +236,20 @@ export default function SkillsRecord({ skills }: { skills: Skill[] }) {
   const eventsRef = useRef<HTMLElement | null>(null);
   const idleTimer = useRef<number | undefined>(undefined);
   const lastY = useRef(0);
+
+  /* شاشة الفتح: تختفي بعد تحميل الصور والخطوط، وبحد أدنى ٧٠٠ms */
+  useEffect(() => {
+    const minimum = new Promise<void>((r) => setTimeout(r, 700));
+
+    const loaded =
+      document.readyState === "complete"
+        ? Promise.resolve()
+        : new Promise<void>((r) =>
+            window.addEventListener("load", () => r(), { once: true })
+          );
+
+    Promise.all([minimum, loaded]).then(() => setBooting(false));
+  }, []);
 
   useEffect(() => {
     setYear(new Date().getFullYear());
@@ -294,31 +313,34 @@ export default function SkillsRecord({ skills }: { skills: Skill[] }) {
   const maxIdx = Math.max(0, events.length - PER_VIEW);
 
   useEffect(() => {
-    if (paused || loading) return;
+    if (paused || loading || booting) return;
     const id = setInterval(() => setIdx((v) => (v >= maxIdx ? 0 : v + 1)), AUTO_MS);
     return () => clearInterval(id);
-  }, [paused, loading, maxIdx]);
+  }, [paused, loading, booting, maxIdx]);
 
   const go = (dir: number) => setIdx((v) => Math.min(maxIdx, Math.max(0, v + dir)));
 
   const lightText = !scrolled || onDark;
   const glass = scrolled && scrolling;
+  const busy = loading || booting;
 
   return (
     <div id="top" dir={ar ? "rtl" : "ltr"} className="min-h-screen overflow-x-hidden bg-white text-slate-900">
 
       {/* ===== شاشة التحميل ===== */}
+      {/* ===== شاشة التحميل ===== */}
       <div
-        aria-hidden={!loading}
-        className={`fixed inset-0 z-[100] grid place-items-center transition-opacity duration-300 ${
-          loading ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        aria-hidden={!busy}
+        className={`fixed inset-0 z-[100] grid place-items-center transition-opacity duration-500 ${
+          busy ? "opacity-100" : "pointer-events-none opacity-0"}`}
         style={{ background: NAVY }}>
-        <div className="flex flex-col items-center gap-5">
-          <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/25 border-t-white" />
-          <span className="text-sm tracking-widest text-white/60">{ar ? "EN" : "AR"}</span>
+        <div className="flex flex-col items-center gap-7">
+          <img src="/logo.png" alt=""
+            className="h-16 w-16 object-contain brightness-0 invert" />
+          <div className="h-9 w-9 animate-spin rounded-full border-2 border-white/25 border-t-white" />
         </div>
       </div>
-
+      
       {/* ===== الهيدر ===== */}
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${hidden ? "-translate-y-full" : "translate-y-0"}`}
@@ -612,8 +634,19 @@ export default function SkillsRecord({ skills }: { skills: Skill[] }) {
             </div>
           ))}
         </div>
-        <div className="border-t border-slate-200 py-7 text-center text-sm text-slate-600">
-          © {year} {t.college} — {t.rights}
+
+        <div className="border-t border-slate-200 py-7 text-center">
+          <p className="text-sm text-slate-600">© {year} {t.college} — {t.rights}</p>
+          <p className="mt-2 text-[13px] text-slate-400">
+            {t.credit}{" "}
+            <a
+              href="https://www.linkedin.com/in/fatimaalibrahim01"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-slate-600 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-[#0075BE]">
+              {t.me}
+            </a>
+          </p>
         </div>
       </footer>
     </div>
