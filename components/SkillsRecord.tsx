@@ -185,14 +185,12 @@ function CountUp({
   const started = useRef(false);
 
   useEffect(() => {
-    started.current = false;
-    setN(0);
     const el = ref.current;
     if (!el) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setN(value);
-      return;
+      const raf = requestAnimationFrame(() => setN(value));
+      return () => cancelAnimationFrame(raf);
     }
 
     const io = new IntersectionObserver((entries) => {
@@ -211,7 +209,7 @@ function CountUp({
 
     io.observe(el);
     return () => io.disconnect();
-  }, [value, locale, duration]);
+  }, [value, duration]);
 
   return (
     <span ref={ref} className={className} style={{ fontVariantNumeric: "tabular-nums", ...style }}>
@@ -252,8 +250,6 @@ export default function SkillsRecord({ skills }: { skills: Skill[] }) {
   }, []);
 
   useEffect(() => {
-    setYear(new Date().getFullYear());
-
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 80);
@@ -275,10 +271,17 @@ export default function SkillsRecord({ skills }: { skills: Skill[] }) {
       setOnDark(hit);
     };
 
-    onScroll();
+    // التأجيل خارج جسم الـ effect حتى لا تُستدعى setState أثناءه
+    const raf = requestAnimationFrame(() => {
+      setYear(new Date().getFullYear());
+      onScroll();
+    });
+
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+
     return () => {
+      cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       window.clearTimeout(idleTimer.current);
@@ -340,7 +343,7 @@ export default function SkillsRecord({ skills }: { skills: Skill[] }) {
           <div className="h-9 w-9 animate-spin rounded-full border-2 border-white/25 border-t-white" />
         </div>
       </div>
-      
+
       {/* ===== الهيدر ===== */}
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${hidden ? "-translate-y-full" : "translate-y-0"}`}
