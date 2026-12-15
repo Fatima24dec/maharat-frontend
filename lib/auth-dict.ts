@@ -1,0 +1,101 @@
+export type Lang = "ar" | "en";
+
+export const authDict = {
+  ar: {
+    system: "مهارات",
+    college: "الكلية التقنية العالمية",
+    quote: "مهاراتك تستحق أن تُوثّق",
+    quoteSub: "سجل معتمد بترويسة الكلية، جاهز لسيرتك الذاتية",
+    back: "الرئيسية",
+
+    loginTitle: "تسجيل الدخول",
+    loginSub: "ادخلي ببياناتك لمتابعة سجلّك",
+    identifier: "البريد الجامعي",
+    password: "كلمة المرور",
+    forgot: "نسيت كلمة المرور؟",
+    submitLogin: "دخول",
+    busyLogin: "جارٍ التحقّق…",
+    noAccount: "ليس لديك حساب؟",
+    toRegister: "إنشاء حساب",
+
+    registerTitle: "إنشاء حساب",
+    registerSub: "سجّلي بياناتك لبدء سجلّ مهاراتك",
+    fullName: "الاسم الكامل",
+    studentId: "الرقم الجامعي",
+    email: "البريد الجامعي",
+    major: "التخصّص",
+    chooseMajor: "اختاري التخصّص",
+    passwordHint: "٦ أحرف على الأقل",
+    submitRegister: "إنشاء الحساب",
+    busyRegister: "جارٍ الإنشاء…",
+    haveAccount: "لديك حساب؟",
+    toLogin: "تسجيل الدخول",
+
+    forgotTitle: "استعادة كلمة المرور",
+    forgotSub: "اكتبي بريدك الجامعي ونرسل لك رابط إعادة التعيين",
+    sendLink: "إرسال الرابط",
+    busySend: "جارٍ الإرسال…",
+    sent: "إن كان البريد مسجّلاً لدينا فستصلك رسالة خلال دقائق",
+
+    or: "أو",
+    google: "المتابعة بحساب Google",
+
+    majors: [
+      "تقنية المعلومات",
+      "هندسة البرمجيات",
+      "علوم الحاسب",
+      "الأمن السيبراني",
+      "علم البيانات",
+      "تصميم تجربة المستخدم",
+    ],
+  },
+
+  en: {
+    system: "Maharat",
+    college: "International Technical College",
+    quote: "Your skills deserve to be on record",
+    quoteSub: "An approved record on college letterhead, ready for your CV",
+    back: "Home",
+
+    loginTitle: "Sign in",
+    loginSub: "Enter your details to continue to your record",
+    identifier: "College email",
+    password: "Password",
+    forgot: "Forgot your password?",
+    submitLogin: "Sign in",
+    busyLogin: "Checking…",
+    noAccount: "No account yet?",
+    toRegister: "Create one",
+
+    registerTitle: "Create an account",
+    registerSub: "Enter your details to start your skills record",
+    fullName: "Full name",
+    studentId: "Student ID",
+    email: "College email",
+    major: "Major",
+    chooseMajor: "Select your major",
+    passwordHint: "At least 6 characters",
+    submitRegister: "Create account",
+    busyRegister: "Creating…",
+    haveAccount: "Already registered?",
+    toLogin: "Sign in",
+
+    forgotTitle: "Reset your password",
+    forgotSub: "Enter your college email and we'll send a reset link",
+    sendLink: "Send link",
+    busySend: "Sending…",
+    sent: "If that email is registered, a message is on its way",
+
+    or: "or",
+    google: "Continue with Google",
+
+    majors: [
+      "Information Technology",
+      "Software Engineering",
+      "Computer Science",
+      "Cybersecurity",
+      "Data Science",
+      "UX Design",
+    ],
+  },
+};

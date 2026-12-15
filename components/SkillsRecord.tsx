@@ -5,6 +5,8 @@ import type { Skill } from "@/types";
 
 type Lang = "ar" | "en";
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const NAVY = "#202C54";
 const BLUE = "#0075BE";
 const PLUM = "#913089";
@@ -338,7 +340,7 @@ export default function SkillsRecord({ skills }: { skills: Skill[] }) {
           busy ? "opacity-100" : "pointer-events-none opacity-0"}`}
         style={{ background: NAVY }}>
         <div className="flex flex-col items-center gap-7">
-          <img src="/logo.png" alt=""
+          <img src={`${BASE}/logo.png`} alt=""
             className="h-16 w-16 object-contain brightness-0 invert" />
           <div className="h-9 w-9 animate-spin rounded-full border-2 border-white/25 border-t-white" />
         </div>
@@ -364,7 +366,7 @@ export default function SkillsRecord({ skills }: { skills: Skill[] }) {
         }>
         <div className="mx-auto flex h-16 max-w-7xl items-center px-8">
           <div className="flex items-center gap-2.5">
-            <img src="/logo.png" alt=""
+            <img src={`${BASE}/logo.png`} alt=""
               className={`h-9 w-9 object-contain transition-all duration-500 ${lightText ? "brightness-0 invert" : ""}`} />
             <span className="text-lg font-extrabold tracking-tight transition-colors duration-500"
               style={{ color: lightText ? "#fff" : NAVY }}>
@@ -411,7 +413,7 @@ export default function SkillsRecord({ skills }: { skills: Skill[] }) {
 
       {/* ===== الواجهة ===== */}
       <section className="relative h-screen w-full overflow-hidden">
-        <img src="/hero.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={`${BASE}/hero.jpg`} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0"
           style={{ background: "radial-gradient(70% 60% at 50% 42%, rgba(32,44,84,.52) 0%, rgba(32,44,84,.14) 100%)" }} />
         <div className="absolute inset-x-0 bottom-0 h-28"
@@ -508,7 +510,7 @@ export default function SkillsRecord({ skills }: { skills: Skill[] }) {
                 <div key={e.t} className="w-full shrink-0 px-3 sm:w-1/2 lg:w-1/3">
                   <article className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-white/10 bg-white/[.04] transition-all duration-500 ease-out hover:-translate-y-1.5 hover:bg-white/[.08]">
                     <div className="h-44 w-full overflow-hidden">
-                      <img src={e.img} alt=""
+                      <img src={`${BASE}${e.img}`} alt=""
                         className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
                     </div>
 
@@ -622,7 +624,7 @@ export default function SkillsRecord({ skills }: { skills: Skill[] }) {
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 text-[15px] sm:grid-cols-2 md:grid-cols-4">
           <div>
-            <img src="/logo.png" alt="" className="mb-6 h-28 w-28 object-contain" />
+            <img src={`${BASE}/logo.png`} alt="" className="mb-6 h-28 w-28 object-contain" />
             <div className="text-lg font-bold" style={{ color: NAVY }}>{t.college}</div>
             <p className="mt-3 leading-relaxed text-slate-700">{t.tagline}</p>
           </div>
